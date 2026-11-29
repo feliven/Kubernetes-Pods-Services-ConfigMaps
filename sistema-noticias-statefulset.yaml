@@ -23,6 +23,13 @@ spec:
               mountPath: /var/www/html/uploads
             - name: sessao
               mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80 #teste é dentro do container, por isso precisamos da porta do container
+            periodSeconds: 10
+            failureThreshold: 3
+            initialDelaySeconds: 20
       volumes:
         - name: imagens
           persistentVolumeClaim:
